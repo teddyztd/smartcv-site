@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartCV - 在线简历生成器 | 免费制作专业简历</title>
 <meta property="og:title" content="SmartCV - 在线简历生成器">
-<meta property="og:description" content="免费在线简历生成器：实时预览、多套模板、PDF 导出，数据本地生成。">
+<meta property="og:description" content="免费在线简历生成器：实时预览、五种配色、PDF 导出，数据本地生成。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://smartcv.cv/">
-<meta name="description" content="SmartCV 是免费在线简历生成器：填写信息实时预览，多套专业模板一键切换，支持打印导出 PDF。附简历写作技巧与求职指南，帮助你写出通过筛选的好简历。">
+<meta name="description" content="SmartCV 是免费在线简历生成器：填写信息实时预览，五种专业配色一键切换，支持打印导出 PDF。附简历写作技巧与求职指南，帮助你写出通过筛选的好简历。">
 <style>
-:root{--brand:#2563eb;--brand-dark:#1d4ed8;--ink:#0f172a;--muted:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--accent:#0ea5e9}
+:root{--brand:#2563eb;--brand-dark:#1d4ed8;--ink:#0f172a;--muted:#52657d;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--accent:#0ea5e9}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
 a{color:var(--brand);text-decoration:none}
@@ -31,11 +31,11 @@ header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:bl
 .hero .stats{display:flex;gap:44px;justify-content:center;margin-top:44px;flex-wrap:wrap}
 .hero .stats b{font-size:26px;color:var(--brand);display:block}
 .hero .stats span{color:var(--muted);font-size:14px}
-section{padding:64px 0}
+section{padding:64px 0;scroll-margin-top:72px}
 .sec-title{text-align:center;margin-bottom:40px}
 .sec-title h2{font-size:30px;margin-bottom:10px}
 .sec-title p{color:var(--muted)}
-.builder{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start}
+.builder{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start}.builder>*{min-width:0}.resume{overflow-wrap:anywhere}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
 .panel h3{margin-bottom:18px;font-size:18px}
 .field{margin-bottom:14px}
@@ -43,7 +43,7 @@ section{padding:64px 0}
 .field input,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit}
 .field textarea{resize:vertical;min-height:76px}
 .swatches{display:flex;gap:10px;margin:6px 0 18px}
-.swatch{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.swatch{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent;padding:0}
 .swatch.on{border-color:var(--ink)}
 .preview-tools{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .resume{background:#fff;border:1px solid var(--line);border-radius:6px;padding:44px 48px;box-shadow:0 10px 30px rgba(15,23,42,.08);min-height:640px}
@@ -52,7 +52,7 @@ section{padding:64px 0}
 .resume .r-role{color:var(--brand);font-weight:600;font-size:17px}
 .resume .r-contact{color:var(--muted);font-size:14px;margin-top:6px}
 .resume h4{font-size:16px;color:var(--brand);margin:20px 0 8px;letter-spacing:2px}
-.resume p,.resume li{font-size:15px;color:#334155}
+.resume p,.resume li{font-size:15px;color:#334155}#r-summary{white-space:pre-wrap}
 .resume ul{padding-left:20px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .feature{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
@@ -75,13 +75,13 @@ footer a{color:#cbd5e1;display:block;margin-bottom:8px}
 footer h4{color:#fff;margin-bottom:14px;font-size:16px}
 footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-align:center}
 @media(max-width:900px){.builder{grid-template-columns:1fr}.features,.articles{grid-template-columns:1fr}.hero h1{font-size:32px}.nav nav{display:none}}
-@media print{body *{visibility:hidden}.resume,.resume *{visibility:visible}.resume{position:absolute;top:0;left:0;width:100%;box-shadow:none;border:none;border-radius:0}}
+@media print{header,.hero,#features,#guides,#faq,#about,footer,.panel,.sec-title{display:none!important}section{padding:0}.builder{display:block}.resume{box-shadow:none;border:none;border-radius:0;min-height:0;padding:24px 8px}}
 </style>
 </head>
-<body>
+<body id="top">
 <header>
   <div class="wrap nav">
-    <a class="logo" href="/">Smart<span>CV</span></a>
+    <a class="logo" href="#top">Smart<span>CV</span></a>
     <nav>
       <a href="#builder">简历生成器</a>
       <a href="#features">功能特点</a>
@@ -94,8 +94,8 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
 
 <div class="hero">
   <div class="wrap">
-    <h1>三分钟，做出一份<em>专业简历</em></h1>
-    <p>SmartCV 是免费的在线简历生成器。填写信息实时预览，多套配色模板一键切换，完成后直接打印或导出 PDF。无需注册，不收集你的简历数据。</p>
+    <h1>快速做出一份<em>专业简历</em></h1>
+    <p>SmartCV 是免费的在线简历生成器。填写信息实时预览，五种专业配色一键切换，完成后直接打印或导出 PDF。无需注册，不收集你的简历数据。</p>
     <a class="btn" href="#builder">开始制作简历</a>
     <a class="btn btn-ghost" href="#guides" style="margin-left:12px">先看写作技巧</a>
     <div class="stats">
@@ -116,10 +116,11 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
     <div class="builder">
       <div class="panel">
         <h3>填写信息</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:14px">下方为示例内容，请替换成你自己的真实经历后再导出。</p>
         <div class="field"><label for="f-name">姓名</label><input id="f-name" value="李小明"></div>
         <div class="field"><label for="f-role">求职意向 / 职位</label><input id="f-role" value="产品运营"></div>
         <div class="field"><label for="f-contact">联系方式（电话 · 邮箱 · 城市）</label><input id="f-contact" value="138-0000-0000 · lixiaoming@example.com · 上海"></div>
-        <div class="field"><label for="f-summary">个人简介</label><textarea id="f-summary">3 年互联网运营经验，擅长用户增长与活动策划。曾主导新用户激活活动，30 天留存率提升 18%；熟悉数据分析，能独立完成从策划到复盘的完整闭环。</textarea></div>
+        <div class="field"><label for="f-summary">个人简介</label><textarea id="f-summary">5 年互联网运营经验，擅长用户增长与活动策划。曾主导新用户激活活动，30 天留存率提升 18%；熟悉数据分析，能独立完成从策划到复盘的完整闭环。</textarea></div>
         <div class="field"><label for="f-work">工作经历（每行一条）</label><textarea id="f-work" style="min-height:110px">2023.03 - 至今｜某互联网公司｜高级运营专员：负责新用户增长，搭建分层触达体系，月活提升 25%
 2021.06 - 2023.02｜某电商平台｜运营专员：策划大促活动 12 场，单场 GMV 突破 800 万元</textarea></div>
         <div class="field"><label for="f-edu">教育背景</label><input id="f-edu" value="2017 - 2021｜华东师范大学｜市场营销 本科"></div>
@@ -128,13 +129,14 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
 语言：英语 CET-6，可读写英文文档</textarea></div>
         <label style="font-size:14px;font-weight:600;color:#334155">模板配色</label>
         <div class="swatches" id="swatches">
-          <div class="swatch on" data-c="#2563eb" style="background:#2563eb"></div>
-          <div class="swatch" data-c="#0f766e" style="background:#0f766e"></div>
-          <div class="swatch" data-c="#7c3aed" style="background:#7c3aed"></div>
-          <div class="swatch" data-c="#b45309" style="background:#b45309"></div>
-          <div class="swatch" data-c="#334155" style="background:#334155"></div>
+          <button type="button" class="swatch on" data-c="#2563eb" style="background:#2563eb" aria-label="配色 #2563eb" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-c="#0f766e" style="background:#0f766e" aria-label="配色 #0f766e" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-c="#7c3aed" style="background:#7c3aed" aria-label="配色 #7c3aed" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-c="#b45309" style="background:#b45309" aria-label="配色 #b45309" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-c="#334155" style="background:#334155" aria-label="配色 #334155" aria-pressed="false"></button>
         </div>
         <button class="btn" onclick="window.print()" style="width:100%">打印 / 导出 PDF</button>
+        <button class="btn btn-ghost" id="clear-btn" style="width:100%;margin-top:10px">清空示例，重新填写</button>
         <p style="color:var(--muted);font-size:13px;margin-top:10px">点击后在打印对话框中选择「另存为 PDF」即可。建议纸张 A4、边距选「无」或「最小」。</p>
       </div>
       <div class="resume-wrap">
@@ -162,8 +164,8 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
   <div class="wrap">
     <div class="sec-title"><h2>为什么用 SmartCV</h2><p>为认真求职的人做的简单工具</p></div>
     <div class="features">
-      <div class="feature"><div class="ico">⚡</div><h3>实时预览</h3><p>输入即排版，所见即所得。不用在 Word 里反复调格式、猜分页效果。</p></div>
-      <div class="feature"><div class="ico">🎨</div><h3>专业配色模板</h3><p>五套克制的商务配色，适合互联网、金融、教育等大多数行业，不花哨、不踩雷。</p></div>
+      <div class="feature"><div class="ico">⚡</div><h3>实时预览</h3><p>输入即排版，所见即所得。不用在 Word 里反复调格式。</p></div>
+      <div class="feature"><div class="ico">🎨</div><h3>专业配色模板</h3><p>五套克制的商务配色，适合互联网、金融、教育等大多数行业，克制专业。</p></div>
       <div class="feature"><div class="ico">🔒</div><h3>隐私优先</h3><p>简历内容只在你的浏览器本地生成，不上传、不存储、不需要注册账号。</p></div>
       <div class="feature"><div class="ico">📄</div><h3>标准 PDF 导出</h3><p>通过浏览器打印导出 A4 PDF，文字可选中复制，方便招聘系统解析关键词。</p></div>
       <div class="feature"><div class="ico">📱</div><h3>手机也能用</h3><p>页面适配手机和平板，通勤路上也能改简历，回家再导出投递。</p></div>
@@ -178,7 +180,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
     <div class="articles">
       <article class="article">
         <span class="tag">简历结构</span>
-        <h3>HR 只看 10 秒：简历应该按什么顺序写？</h3>
+        <h3>HR 快速扫读：简历应该按什么顺序写？</h3>
         <p>招聘方扫简历的顺序通常是：求职意向是否匹配 → 最近一段经历是否相关 → 有没有量化成果 → 学历与技能是否达标。因此简历应把最相关的经历放在最前面，个人简介用两三句话点明年限、方向和代表作，而不是堆形容词。工作经历按倒序排列，每段先写职责范围，再写可验证的结果。</p>
       </article>
       <article class="article">
@@ -199,7 +201,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
   <div class="wrap">
     <div class="sec-title"><h2>常见问题</h2></div>
     <details><summary>SmartCV 收费吗？</summary><p>简历生成、模板切换和 PDF 导出全部免费，不需要注册账号。未来如推出增值服务，会在页面上明确标注价格，免费功能保持不变。</p></details>
-    <details><summary>我的简历数据会被保存吗？</summary><p>不会。生成器完全在你的浏览器本地运行，填写的内容不会发送到服务器。关闭页面后内容即消失，建议导出 PDF 后妥善保存。</p></details>
+    <details><summary>我的简历数据会被保存吗？</summary><p>不会。生成器完全在你的浏览器本地运行，填写的内容不会发送到服务器。本站不保存你的内容；浏览器自身的表单恢复可能保留输入，介意可在导出后用「清空示例」按钮清除并关闭页面。</p></details>
     <details><summary>导出的 PDF 排版不对怎么办？</summary><p>在打印对话框中确认：纸张 A4、边距「无」或「最小」、勾选「背景图形」以保留配色。不同浏览器打印效果略有差异，推荐使用 Chrome 或 Edge。</p></details>
     <details><summary>应届生没有工作经历怎么写？</summary><p>把「工作经历」换成实习、项目或社团经历，同样用动作加结果的写法；教育背景可补充主修课程、成绩排名和奖学金。结构不变，内容替换即可。</p></details>
   </div>
@@ -209,7 +211,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
   <div class="wrap">
     <div class="sec-title"><h2>关于 SmartCV</h2></div>
     <p>SmartCV 是一个独立开发的免费简历工具，始于一个朴素的观察：大多数人写简历的困难不是没有经历，而是不知道如何组织和表达。我们把专业简历的结构固化成模板，把写作方法写成指南，让求职者把时间花在内容本身，而不是排版上。</p>
-    <p>本站内容由 SmartCV 团队编写与维护。如有功能建议、内容纠错或合作意向，欢迎邮件联系：<a href="mailto:hello@smartcv.cv">hello@smartcv.cv</a>，我们会在 3 个工作日内回复。</p>
+    <p>本站内容由 SmartCV 团队编写与维护。如有功能建议、内容纠错或合作意向，欢迎邮件联系：<a href="mailto:hello@smartcv.cv">hello@smartcv.cv</a>，我们会尽快回复。</p>
   </div>
 </section>
 
@@ -253,10 +255,20 @@ const list=(v,o)=>{o.innerHTML='';v.split('\n').filter(s=>s.trim()).forEach(s=>{
 bind('f-work','r-work',list);
 bind('f-skills','r-skills',list);
 document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{
-  document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));
-  s.classList.add('on');
+  document.querySelectorAll('.swatch').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+  s.classList.add('on');s.setAttribute('aria-pressed','true');
   document.documentElement.style.setProperty('--brand',s.dataset.c);
 }));
+const sections=[['r-summary'],['r-work'],['r-edu'],['r-skills']];
+const syncSections=()=>sections.forEach(([id])=>{const el=document.getElementById(id);const empty=el.tagName==='UL'?el.children.length===0:!el.textContent.trim();el.style.display=empty?'none':'';el.previousElementSibling.style.display=empty?'none':'';});
+document.querySelectorAll('.panel input,.panel textarea').forEach(el=>el.addEventListener('input',syncSections));syncSections();
+let dirty=false;
+document.querySelectorAll('.panel input,.panel textarea').forEach(el=>el.addEventListener('input',()=>dirty=true));
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+document.getElementById('clear-btn').addEventListener('click',()=>{
+  document.querySelectorAll('.panel input,.panel textarea').forEach(el=>{el.value='';el.dispatchEvent(new Event('input'));});
+  dirty=false;document.getElementById('f-name').focus();
+});
 </script>
 </body>
 </html>
