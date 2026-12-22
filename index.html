@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartCV - 在线简历生成器 | 免费制作专业简历</title>
+<meta property="og:title" content="SmartCV - 在线简历生成器">
+<meta property="og:description" content="免费在线简历生成器：实时预览、多套模板、PDF 导出，数据本地生成。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smartcv.cv/">
 <meta name="description" content="SmartCV 是免费在线简历生成器：填写信息实时预览，多套专业模板一键切换，支持打印导出 PDF。附简历写作技巧与求职指南，帮助你写出通过筛选的好简历。">
 <style>
 :root{--brand:#2563eb;--brand-dark:#1d4ed8;--ink:#0f172a;--muted:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--accent:#0ea5e9}
@@ -71,7 +75,7 @@ footer a{color:#cbd5e1;display:block;margin-bottom:8px}
 footer h4{color:#fff;margin-bottom:14px;font-size:16px}
 footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-align:center}
 @media(max-width:900px){.builder{grid-template-columns:1fr}.features,.articles{grid-template-columns:1fr}.hero h1{font-size:32px}.nav nav{display:none}}
-@media print{body>*{display:none}.resume-wrap{display:block!important}.resume{box-shadow:none;border:none}}
+@media print{body *{visibility:hidden}.resume,.resume *{visibility:visible}.resume{position:absolute;top:0;left:0;width:100%;box-shadow:none;border:none;border-radius:0}}
 </style>
 </head>
 <body>
@@ -112,14 +116,14 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
     <div class="builder">
       <div class="panel">
         <h3>填写信息</h3>
-        <div class="field"><label>姓名</label><input id="f-name" value="李小明"></div>
-        <div class="field"><label>求职意向 / 职位</label><input id="f-role" value="产品运营"></div>
-        <div class="field"><label>联系方式（电话 · 邮箱 · 城市）</label><input id="f-contact" value="138-0000-0000 · lixiaoming@example.com · 上海"></div>
-        <div class="field"><label>个人简介</label><textarea id="f-summary">3 年互联网运营经验，擅长用户增长与活动策划。曾主导新用户激活活动，30 天留存率提升 18%；熟悉数据分析，能独立完成从策划到复盘的完整闭环。</textarea></div>
-        <div class="field"><label>工作经历（每行一条）</label><textarea id="f-work" style="min-height:110px">2023.03 - 至今｜某互联网公司｜高级运营专员：负责新用户增长，搭建分层触达体系，月活提升 25%
+        <div class="field"><label for="f-name">姓名</label><input id="f-name" value="李小明"></div>
+        <div class="field"><label for="f-role">求职意向 / 职位</label><input id="f-role" value="产品运营"></div>
+        <div class="field"><label for="f-contact">联系方式（电话 · 邮箱 · 城市）</label><input id="f-contact" value="138-0000-0000 · lixiaoming@example.com · 上海"></div>
+        <div class="field"><label for="f-summary">个人简介</label><textarea id="f-summary">3 年互联网运营经验，擅长用户增长与活动策划。曾主导新用户激活活动，30 天留存率提升 18%；熟悉数据分析，能独立完成从策划到复盘的完整闭环。</textarea></div>
+        <div class="field"><label for="f-work">工作经历（每行一条）</label><textarea id="f-work" style="min-height:110px">2023.03 - 至今｜某互联网公司｜高级运营专员：负责新用户增长，搭建分层触达体系，月活提升 25%
 2021.06 - 2023.02｜某电商平台｜运营专员：策划大促活动 12 场，单场 GMV 突破 800 万元</textarea></div>
-        <div class="field"><label>教育背景</label><input id="f-edu" value="2017 - 2021｜华东师范大学｜市场营销 本科"></div>
-        <div class="field"><label>技能（每行一条）</label><textarea id="f-skills">数据分析：SQL、Excel、Tableau
+        <div class="field"><label for="f-edu">教育背景</label><input id="f-edu" value="2017 - 2021｜华东师范大学｜市场营销 本科"></div>
+        <div class="field"><label for="f-skills">技能（每行一条）</label><textarea id="f-skills">数据分析：SQL、Excel、Tableau
 运营工具：神策、GrowingIO、飞书多维表格
 语言：英语 CET-6，可读写英文文档</textarea></div>
         <label style="font-size:14px;font-weight:600;color:#334155">模板配色</label>
