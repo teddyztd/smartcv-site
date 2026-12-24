@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartCV - 在线简历生成器 | 免费制作专业简历</title>
-<meta property="og:title" content="SmartCV - 在线简历生成器">
-<meta property="og:description" content="免费在线简历生成器：实时预览、五种配色、PDF 导出，数据本地生成。">
+<title>SmartCV - AI 求职工具指南与免费在线简历生成器</title>
+<meta property="og:title" content="SmartCV - AI 求职工具指南与在线简历生成器">
+<meta property="og:description" content="按求职场景介绍 AI 简历优化、AI 面试练习、岗位匹配等工具的用途与挑选方法，附可直接使用的提示词模板；提供免费在线简历制作、实时预览和 PDF 导出。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://smartcv.cv/">
-<meta name="description" content="SmartCV 是免费在线简历生成器：填写信息实时预览，五种专业配色一键切换，支持打印导出 PDF。附简历写作技巧与求职指南，帮助你写出通过筛选的好简历。">
+<meta name="description" content="SmartCV 提供 AI 求职工具指南与免费在线简历生成器，涵盖 AI 简历优化、模拟面试、写作润色、证件照、岗位匹配与职业规划六类应用场景，附提示词模板。支持简历实时预览、五种配色和 PDF 导出，简历制作在浏览器本地完成。">
 <style>
 :root{--brand:#2563eb;--brand-dark:#1d4ed8;--ink:#0f172a;--muted:#52657d;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--accent:#0ea5e9}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -74,8 +74,19 @@ footer .cols{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;
 footer a{color:#cbd5e1;display:block;margin-bottom:8px}
 footer h4{color:#fff;margin-bottom:14px;font-size:16px}
 footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-align:center}
-@media(max-width:900px){.builder{grid-template-columns:1fr}.features,.articles{grid-template-columns:1fr}.hero h1{font-size:32px}.nav nav{display:none}}
-@media print{header,.hero,#features,#guides,#faq,#about,footer,.panel,.sec-title{display:none!important}section{padding:0}.builder{display:block}.resume{box-shadow:none;border:none;border-radius:0;min-height:0;padding:24px 8px}}
+.tool-meta{margin-top:12px;font-size:14px;color:#334155}
+.tool-meta li{margin:4px 0 4px 18px}
+.tool-meta b{color:var(--ink)}
+.ai-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.ai-flow div{background:#eff6ff;border:1px solid #dbeafe;border-radius:14px;padding:18px;font-size:15px;color:#334155}
+.ai-flow b{display:block;color:var(--brand);margin-bottom:6px}
+.mobile-nav{display:none}
+.ai-example{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ai-example summary{cursor:pointer;font-weight:600;color:var(--brand);font-size:14px}
+.ai-example p{margin-top:10px;font-size:14px;color:#334155;white-space:pre-wrap}
+.ai-note{max-width:860px;margin:26px auto 0;color:var(--muted);font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+@media(max-width:900px){.builder{grid-template-columns:1fr}.features,.articles,.ai-flow{grid-template-columns:1fr}.hero h1{font-size:32px}.nav nav{display:none}.mobile-nav{display:flex;gap:18px;justify-content:center;padding:10px 0 12px;font-size:14px}.mobile-nav a{color:#334155}}
+@media print{header,.hero,#features,#ai-tools,#guides,#faq,#about,footer,.panel,.sec-title{display:none!important}section{padding:0}.builder{display:block}.resume{box-shadow:none;border:none;border-radius:0;min-height:0;padding:24px 8px}}
 </style>
 </head>
 <body id="top">
@@ -84,20 +95,28 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
     <a class="logo" href="#top">Smart<span>CV</span></a>
     <nav>
       <a href="#builder">简历生成器</a>
+      <a href="#ai-tools">AI 求职工具</a>
       <a href="#features">功能特点</a>
       <a href="#guides">求职指南</a>
       <a href="#faq">常见问题</a>
       <a href="#about">关于我们</a>
     </nav>
   </div>
+  <nav class="mobile-nav" aria-label="移动端快捷导航">
+    <a href="#builder">制作简历</a>
+    <a href="#ai-tools">AI 求职工具</a>
+    <a href="#guides">求职指南</a>
+  </nav>
 </header>
 
 <div class="hero">
   <div class="wrap">
     <h1>快速做出一份<em>专业简历</em></h1>
-    <p>SmartCV 是免费的在线简历生成器。填写信息实时预览，五种专业配色一键切换，完成后直接打印或导出 PDF。无需注册，不收集你的简历数据。</p>
-    <a class="btn" href="#builder">开始制作简历</a>
-    <a class="btn btn-ghost" href="#guides" style="margin-left:12px">先看写作技巧</a>
+    <p>SmartCV 提供免费的在线简历生成器与 AI 求职工具指南。你可以在浏览器中制作简历、实时预览并导出 PDF，也可以按求职场景了解如何使用 AI 优化简历、分析岗位和练习面试。简历生成器无需注册，填写的数据只在本地处理。</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" href="#builder">开始制作简历</a>
+      <a class="btn btn-ghost" href="#ai-tools">看 AI 求职工具</a>
+    </div>
     <div class="stats">
       <div><b>免费</b><span>核心功能不收费</span></div>
       <div><b>实时预览</b><span>边填边看排版效果</span></div>
@@ -164,13 +183,99 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
   <div class="wrap">
     <div class="sec-title"><h2>为什么用 SmartCV</h2><p>为认真求职的人做的简单工具</p></div>
     <div class="features">
-      <div class="feature"><div class="ico">⚡</div><h3>实时预览</h3><p>输入即排版，所见即所得。不用在 Word 里反复调格式。</p></div>
-      <div class="feature"><div class="ico">🎨</div><h3>专业配色模板</h3><p>五套克制的商务配色，适合互联网、金融、教育等大多数行业，克制专业。</p></div>
-      <div class="feature"><div class="ico">🔒</div><h3>隐私优先</h3><p>简历内容只在你的浏览器本地生成，不上传、不存储、不需要注册账号。</p></div>
-      <div class="feature"><div class="ico">📄</div><h3>标准 PDF 导出</h3><p>通过浏览器打印导出 A4 PDF，文字可选中复制，方便招聘系统解析关键词。</p></div>
-      <div class="feature"><div class="ico">📱</div><h3>手机也能用</h3><p>页面适配手机和平板，通勤路上也能改简历，回家再导出投递。</p></div>
-      <div class="feature"><div class="ico">🧭</div><h3>附写作指南</h3><p>不只是工具：我们整理简历结构、量化表达、投递策略等实用指南，免费开放。</p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">⚡</div><h3>实时预览</h3><p>输入即排版，所见即所得。不用在 Word 里反复调格式。</p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">🎨</div><h3>专业配色模板</h3><p>五套克制的商务配色，适合互联网、金融、教育等大多数行业，克制专业。</p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">🔒</div><h3>隐私优先</h3><p>简历内容只在你的浏览器本地生成，不上传、不存储、不需要注册账号。</p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">📄</div><h3>标准 PDF 导出</h3><p>通过浏览器打印导出 A4 PDF，文字可选中复制，方便招聘系统解析关键词。</p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">📱</div><h3>手机也能用</h3><p>页面适配手机和平板，通勤路上也能改简历，回家再导出投递。</p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">🧭</div><h3>附写作指南</h3><p>不只是工具：我们整理简历结构、量化表达、投递策略等实用指南，免费开放。</p></div>
     </div>
+  </div>
+</section>
+
+<section id="ai-tools">
+  <div class="wrap">
+    <div class="sec-title"><h2>AI 求职工具指南</h2><p>AI 能帮你把简历改得更贴合岗位、把面试练得更熟。先分清场景，再挑工具，比盲目囤工具更重要。本站简历生成器在浏览器本地运行；以下介绍的是第三方 AI 工具的使用方法，使用前请先删除个人联系方式、身份信息及未公开的工作资料，并阅读对应服务的隐私政策。</p></div>
+    <div class="features">
+      <div class="feature">
+        <div class="ico" aria-hidden="true">🤖</div><h3>AI 简历优化</h3>
+        <p>把已有经历改写成结构清晰、带量化结果的简历表述，并对照目标岗位的职位描述提示缺失的关键词。市面上既有专门的 AI 简历产品，也可以用通用 AI 助手完成改写。</p>
+        <ul class="tool-meta">
+          <li><b>适合谁：</b>有经历但写不出来、或要针对不同岗位改多个版本的人。</li>
+          <li><b>挑选要点：</b>能否导出可编辑文本；改写后是否保留你的真实数字；是否支持中文岗位描述对照。</li>
+          <li><b>用法提醒：</b>AI 给的成果数字必须逐条核对，没做过的事不要写进简历。</li>
+        </ul>
+        <details class="ai-example"><summary>查看可直接使用的 AI 简历优化提示词</summary><p>请根据我提供的真实工作经历和目标岗位描述，把经历整理为简洁的简历要点：每条用「动作 + 任务 + 结果」的结构，只使用我提供的事实和数字；缺失的信息标记为「待补充」，不要自行编造。最后列出岗位描述中我尚未覆盖的关键词。
+我的经历：【粘贴脱敏后的经历】
+目标岗位描述：【粘贴职位描述】</p></details>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">🎤</div><h3>AI 面试练习</h3>
+        <p>按岗位生成常见面试问题，陪你做模拟问答，并对回答的结构、具体程度给出反馈。适合在正式面试前把自我介绍和项目经历讲顺。</p>
+        <ul class="tool-meta">
+          <li><b>适合谁：</b>面试容易紧张、回答容易绕圈子，或转行需要重组话术的人。</li>
+          <li><b>挑选要点：</b>问题是否贴合你的行业与岗位；反馈是否指出具体问题而不是泛泛表扬；能否保存练习记录复盘。</li>
+          <li><b>用法提醒：</b>把模拟当排练而不是背稿，面试官追问细节时仍要靠真实经历作答。</li>
+        </ul>
+        <details class="ai-example"><summary>查看可直接使用的 AI 模拟面试提示词</summary><p>你是一名【行业】的面试官，正在面试【岗位】。请一次只问一个问题，从自我介绍开始，根据我的回答连续追问细节（我做了什么、结果如何、如何验证），共问 8 个问题。全部结束后，从结构、具体程度、与岗位的匹配三方面给我反馈，并指出回答中最空泛的一处。</p></details>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">✍️</div><h3>AI 写作润色</h3>
+        <p>润色求职信、自我介绍、投递邮件和作品集说明，调整语气与篇幅。通用 AI 助手（如 ChatGPT、豆包、Kimi 等）通常就能胜任这类任务。</p>
+        <ul class="tool-meta">
+          <li><b>适合谁：</b>需要写英文求职信、或中文表达不够简洁的人。</li>
+          <li><b>挑选要点：</b>中文语感是否自然；能否按字数和语气（正式/亲切）控制输出；长文本是否容易截断。</li>
+          <li><b>用法提醒：</b>先给 AI 你的真实素材和目标岗位，再让它润色；只给一句「帮我写求职信」得到的多半是空话。</li>
+        </ul>
+        <details class="ai-example"><summary>查看可直接使用的 AI 求职邮件润色提示词</summary><p>请润色下面这封求职邮件：保持原意和所有事实不变，语气正式但不僵硬，控制在 300 字以内，删掉空泛的形容词，突出与目标岗位最相关的两项经历。先给出润色稿，再用一句话说明你改了什么。
+目标岗位：【岗位名称】
+邮件原文：【粘贴原文】</p></details>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">🪪</div><h3>AI 证件照与职业头像</h3>
+        <p>用日常照片生成符合尺寸、底色要求的证件照，或更正式的职业头像，省去专门跑照相馆的时间。</p>
+        <ul class="tool-meta">
+          <li><b>适合谁：</b>急需报名照、简历照，又不方便线下拍摄的人。</li>
+          <li><b>挑选要点：</b>是否支持目标考试/平台的尺寸与底色规格；成片是否保留本人真实长相；下载的是否为高清原图。</li>
+          <li><b>用法提醒：</b>正式考试和证件办理对照片有明确要求，使用前先核对官方规格，过度修图可能导致审核不通过。</li>
+        </ul>
+        <details class="ai-example"><summary>查看 AI 证件照核对清单</summary><p>使用前逐项核对：
+1. 尺寸与像素是否符合目标考试/平台的官方规格；
+2. 背景底色（白/蓝/红）是否选对；
+3. 成片是否仍是本人真实长相，五官没有被明显改变；
+4. 下载的是否为高清原图，文件大小是否在要求范围内；
+5. 正式证件办理如要求现场拍摄，不要用 AI 生成照片替代。</p></details>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">🎯</div><h3>AI 岗位匹配分析</h3>
+        <p>把职位描述拆成技能、经验、行业背景等要求，和你的简历逐项对照，找出差距与可迁移的经验，帮你决定先投哪些岗位、先补什么。</p>
+        <ul class="tool-meta">
+          <li><b>适合谁：</b>海投没回音、或考虑转行不确定匹配度的人。</li>
+          <li><b>挑选要点：</b>分析是否落到具体条目而不是给一个笼统分数；建议是否能对应到你简历的修改动作。</li>
+          <li><b>用法提醒：</b>匹配分数只是参考，岗位是否值得投还要看薪资、城市和发展空间。</li>
+        </ul>
+        <details class="ai-example"><summary>查看可直接使用的 AI 岗位匹配提示词</summary><p>请把下面的职位描述拆成技能、经验、行业背景三类要求，再与我的简历逐项对照，用表格列出：已满足、部分满足、未满足，并为「部分满足」给出一条我可以写进简历的改法（只能基于我提供的事实）。不要给笼统的匹配分数。
+职位描述：【粘贴】
+我的简历：【粘贴脱敏后的简历】</p></details>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">🧭</div><h3>AI 职业规划与学习</h3>
+        <p>梳理目标岗位需要的能力清单，生成分阶段的学习计划、练习题和项目选题，把「想转行/想晋升」拆成每周能执行的小步。</p>
+        <ul class="tool-meta">
+          <li><b>适合谁：</b>在职提升、转行准备，或应届生规划第一份工作方向的人。</li>
+          <li><b>挑选要点：</b>计划是否结合你现有的基础与可用时间；推荐的课程和资料是否真实存在、能查到出处。</li>
+          <li><b>用法提醒：</b>AI 推荐的书单、课程名可能不存在或已下架，购买前务必自行核实。</li>
+        </ul>
+        <details class="ai-example"><summary>查看可直接使用的 AI 学习计划提示词</summary><p>我的现状：【当前职业与已有技能】。目标岗位：【岗位】。我每周可投入【X】小时，希望在【N】周内达到可投递水平。请列出目标岗位需要的能力清单，按重要性排序，再拆成每周的学习任务和一个可展示的小项目；推荐的课程或书籍请注明出处，我会自行核实是否存在。</p></details>
+      </div>
+    </div>
+    <div class="ai-flow">
+      <div><b>第 1 步 · 先有初稿</b>用上方简历生成器写出结构完整的初稿，内容全部来自你的真实经历。</div>
+      <div><b>第 2 步 · AI 改表述</b>把脱敏后的经历片段复制到你选择的 AI 工具中改写，逐条核对数字与事实。</div>
+      <div><b>第 3 步 · 对照岗位</b>用岗位匹配分析对照职位描述补关键词，再回生成器改几行重新导出。</div>
+      <div><b>第 4 步 · 练面试</b>投递后用 AI 面试练习排练自我介绍与项目追问，正式面试靠真实经历作答。</div>
+    </div>
+    <p class="ai-note"><b>使用 AI 工具的安全提醒：</b>不要把身份证号、银行卡、公司未公开资料等敏感信息输入第三方 AI 工具；简历里也要避免写入与求职无关的隐私。本站只做工具类型的介绍与挑选方法说明，不销售上述工具，也不承诺任何工具的使用效果；各工具的功能与收费以其官方说明为准，使用前请自行核对。</p>
   </div>
 </section>
 
@@ -204,13 +309,15 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
     <details><summary>我的简历数据会被保存吗？</summary><p>不会。生成器完全在你的浏览器本地运行，填写的内容不会发送到服务器。本站不保存你的内容；浏览器自身的表单恢复可能保留输入，介意可在导出后用「清空示例」按钮清除并关闭页面。</p></details>
     <details><summary>导出的 PDF 排版不对怎么办？</summary><p>在打印对话框中确认：纸张 A4、边距「无」或「最小」、勾选「背景图形」以保留配色。不同浏览器打印效果略有差异，推荐使用 Chrome 或 Edge。</p></details>
     <details><summary>应届生没有工作经历怎么写？</summary><p>把「工作经历」换成实习、项目或社团经历，同样用动作加结果的写法；教育背景可补充主修课程、成绩排名和奖学金。结构不变，内容替换即可。</p></details>
+    <details><summary>AI 改的简历可以直接投吗？</summary><p>不建议原样投递。AI 擅长改表述，但可能夸大成果或写出你没做过的事。正确用法是：你提供真实经历，AI 帮你组织语言，然后逐条核对数字、职责和时间，确认无误再导出投递。面试时被追问的细节，最终要靠你自己的真实经历回答。</p></details>
+    <details><summary>本站推荐的 AI 工具收费吗？</summary><p>本站只介绍 AI 求职工具的类型、用途与挑选方法，不销售工具、不放付费推广链接。市面工具通常有免费额度与付费档位，具体功能与价格请以各工具官方页面为准，使用前自行核对。</p></details>
   </div>
 </section>
 
 <section id="about" class="about">
   <div class="wrap">
     <div class="sec-title"><h2>关于 SmartCV</h2></div>
-    <p>SmartCV 是一个独立开发的免费简历工具，始于一个朴素的观察：大多数人写简历的困难不是没有经历，而是不知道如何组织和表达。我们把专业简历的结构固化成模板，把写作方法写成指南，让求职者把时间花在内容本身，而不是排版上。</p>
+    <p>SmartCV 是一个独立开发的免费在线简历工具与 AI 求职工具指南站，始于一个朴素的观察：大多数人写简历的困难不是没有经历，而是不知道如何组织和表达。我们把专业简历的结构固化成模板，把写作方法写成指南，并按场景整理 AI 简历优化、AI 面试练习等工具的挑选方法，让求职者把时间花在内容本身，而不是排版和盲目试工具上。</p>
     <p>本站内容由 SmartCV 团队编写与维护。如有功能建议、内容纠错或合作意向，欢迎邮件联系：<a href="mailto:hello@smartcv.cv">hello@smartcv.cv</a>，我们会尽快回复。</p>
   </div>
 </section>
@@ -220,11 +327,12 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
     <div class="cols">
       <div>
         <h4>SmartCV</h4>
-        <p style="max-width:320px">免费在线简历生成器与求职指南。数据本地生成，隐私优先。</p>
+        <p style="max-width:320px">AI 求职工具指南、免费在线简历生成器与求职指南。数据本地生成，隐私优先。</p>
       </div>
       <div>
         <h4>产品</h4>
         <a href="#builder">简历生成器</a>
+        <a href="#ai-tools">AI 求职工具</a>
         <a href="#features">功能特点</a>
         <a href="#guides">求职指南</a>
       </div>
