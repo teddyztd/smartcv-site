@@ -84,7 +84,15 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
 .ai-example{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .ai-example summary{cursor:pointer;font-weight:600;color:var(--brand);font-size:14px}
 .ai-example p{margin-top:10px;font-size:14px;color:#334155;white-space:pre-wrap}
+.promo{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.promo h4{font-size:14px;color:var(--brand);margin-bottom:10px;letter-spacing:.02em}
+.promo-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.promo-item b{font-size:15px;color:var(--ink)}
+.promo-item p{font-size:13px;color:#475569;margin-top:2px}
+.promo-btn{flex:none;background:var(--brand);color:#fff!important;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.promo-btn:hover{opacity:.88}
 .ai-note{max-width:860px;margin:26px auto 0;color:var(--muted);font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+@media(max-width:480px){.promo-item{flex-direction:column;align-items:flex-start}.promo-btn{align-self:flex-start}}
 @media(max-width:900px){.builder{grid-template-columns:1fr}.features,.articles,.ai-flow{grid-template-columns:1fr}.hero h1{font-size:32px}.nav nav{display:none}.mobile-nav{display:flex;gap:18px;justify-content:center;padding:10px 0 12px;font-size:14px}.mobile-nav a{color:#334155}}
 @media print{header,.hero,#features,#ai-tools,#guides,#faq,#about,footer,.panel,.sec-title{display:none!important}section{padding:0}.builder{display:block}.resume{box-shadow:none;border:none;border-radius:0;min-height:0;padding:24px 8px}}
 </style>
@@ -205,6 +213,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
           <li><b>挑选要点：</b>能否导出可编辑文本；改写后是否保留你的真实数字；是否支持中文岗位描述对照。</li>
           <li><b>用法提醒：</b>AI 给的成果数字必须逐条核对，没做过的事不要写进简历。</li>
         </ul>
+        <div class="promo"><h4>⭐ 推荐工具</h4><div class="promo-item"><div><b>熊猫简历</b><p>AI 写简历、按职位改简历、ATS 检测与岗位匹配</p></div><a class="promo-btn" aria-label="去官网看看：熊猫简历（新窗口打开）" href="https://www.pandaresume.cn/" target="_blank" rel="nofollow noopener">去官网看看</a></div><div class="promo-item"><div><b>豆包</b><p>通用 AI 助手，可按提示词改写简历表述</p></div><a class="promo-btn" aria-label="去官网看看：豆包（新窗口打开）" href="https://www.doubao.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div></div>
         <details class="ai-example"><summary>查看可直接使用的 AI 简历优化提示词</summary><p>请根据我提供的真实工作经历和目标岗位描述，把经历整理为简洁的简历要点：每条用「动作 + 任务 + 结果」的结构，只使用我提供的事实和数字；缺失的信息标记为「待补充」，不要自行编造。最后列出岗位描述中我尚未覆盖的关键词。
 我的经历：【粘贴脱敏后的经历】
 目标岗位描述：【粘贴职位描述】</p></details>
@@ -217,6 +226,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
           <li><b>挑选要点：</b>问题是否贴合你的行业与岗位；反馈是否指出具体问题而不是泛泛表扬；能否保存练习记录复盘。</li>
           <li><b>用法提醒：</b>把模拟当排练而不是背稿，面试官追问细节时仍要靠真实经历作答。</li>
         </ul>
+        <div class="promo"><h4>⭐ 推荐工具</h4><div class="promo-item"><div><b>熊猫简历</b><p>带 AI 模拟面试功能，可结合简历练问答</p></div><a class="promo-btn" aria-label="去官网看看：熊猫简历（新窗口打开）" href="https://www.pandaresume.cn/" target="_blank" rel="nofollow noopener">去官网看看</a></div><div class="promo-item"><div><b>Kimi</b><p>通用 AI 助手，可扮演面试官连续追问</p></div><a class="promo-btn" aria-label="去官网看看：Kimi（新窗口打开）" href="https://www.kimi.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div></div>
         <details class="ai-example"><summary>查看可直接使用的 AI 模拟面试提示词</summary><p>你是一名【行业】的面试官，正在面试【岗位】。请一次只问一个问题，从自我介绍开始，根据我的回答连续追问细节（我做了什么、结果如何、如何验证），共问 8 个问题。全部结束后，从结构、具体程度、与岗位的匹配三方面给我反馈，并指出回答中最空泛的一处。</p></details>
       </div>
       <div class="feature">
@@ -227,6 +237,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
           <li><b>挑选要点：</b>中文语感是否自然；能否按字数和语气（正式/亲切）控制输出；长文本是否容易截断。</li>
           <li><b>用法提醒：</b>先给 AI 你的真实素材和目标岗位，再让它润色；只给一句「帮我写求职信」得到的多半是空话。</li>
         </ul>
+        <div class="promo"><h4>⭐ 推荐工具</h4><div class="promo-item"><div><b>讯飞智文</b><p>科大讯飞的 AI 写作工具，适合长文与正式文稿</p></div><a class="promo-btn" aria-label="去官网看看：讯飞智文（新窗口打开）" href="https://zhiwen.xfyun.cn/" target="_blank" rel="nofollow noopener">去官网看看</a></div><div class="promo-item"><div><b>蛙蛙写作</b><p>AI 写作助手，适合润色与改写各类文本</p></div><a class="promo-btn" aria-label="去官网看看：蛙蛙写作（新窗口打开）" href="https://wawawriter.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div></div>
         <details class="ai-example"><summary>查看可直接使用的 AI 求职邮件润色提示词</summary><p>请润色下面这封求职邮件：保持原意和所有事实不变，语气正式但不僵硬，控制在 300 字以内，删掉空泛的形容词，突出与目标岗位最相关的两项经历。先给出润色稿，再用一句话说明你改了什么。
 目标岗位：【岗位名称】
 邮件原文：【粘贴原文】</p></details>
@@ -239,6 +250,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
           <li><b>挑选要点：</b>是否支持目标考试/平台的尺寸与底色规格；成片是否保留本人真实长相；下载的是否为高清原图。</li>
           <li><b>用法提醒：</b>正式考试和证件办理对照片有明确要求，使用前先核对官方规格，过度修图可能导致审核不通过。</li>
         </ul>
+        <div class="promo"><h4>⭐ 推荐工具</h4><div class="promo-item"><div><b>美图秀秀</b><p>图片编辑与证件照相关功能，规格以官方说明为准</p></div><a class="promo-btn" aria-label="去官网看看：美图秀秀（新窗口打开）" href="https://www.meitu.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div><div class="promo-item"><div><b>稿定设计</b><p>在线设计工具，可处理职业头像与图片尺寸</p></div><a class="promo-btn" aria-label="去官网看看：稿定设计（新窗口打开）" href="https://www.gaoding.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div></div>
         <details class="ai-example"><summary>查看 AI 证件照核对清单</summary><p>使用前逐项核对：
 1. 尺寸与像素是否符合目标考试/平台的官方规格；
 2. 背景底色（白/蓝/红）是否选对；
@@ -254,6 +266,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
           <li><b>挑选要点：</b>分析是否落到具体条目而不是给一个笼统分数；建议是否能对应到你简历的修改动作。</li>
           <li><b>用法提醒：</b>匹配分数只是参考，岗位是否值得投还要看薪资、城市和发展空间。</li>
         </ul>
+        <div class="promo"><h4>⭐ 推荐工具</h4><div class="promo-item"><div><b>熊猫简历</b><p>职位要求匹配与简历诊断功能</p></div><a class="promo-btn" aria-label="去官网看看：熊猫简历（新窗口打开）" href="https://www.pandaresume.cn/" target="_blank" rel="nofollow noopener">去官网看看</a></div><div class="promo-item"><div><b>Kimi</b><p>长文本对照分析，适合拆解职位描述</p></div><a class="promo-btn" aria-label="去官网看看：Kimi（新窗口打开）" href="https://www.kimi.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div></div>
         <details class="ai-example"><summary>查看可直接使用的 AI 岗位匹配提示词</summary><p>请把下面的职位描述拆成技能、经验、行业背景三类要求，再与我的简历逐项对照，用表格列出：已满足、部分满足、未满足，并为「部分满足」给出一条我可以写进简历的改法（只能基于我提供的事实）。不要给笼统的匹配分数。
 职位描述：【粘贴】
 我的简历：【粘贴脱敏后的简历】</p></details>
@@ -266,6 +279,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
           <li><b>挑选要点：</b>计划是否结合你现有的基础与可用时间；推荐的课程和资料是否真实存在、能查到出处。</li>
           <li><b>用法提醒：</b>AI 推荐的书单、课程名可能不存在或已下架，购买前务必自行核实。</li>
         </ul>
+        <div class="promo"><h4>⭐ 推荐工具</h4><div class="promo-item"><div><b>豆包</b><p>通用 AI 助手，可生成学习计划与练习题</p></div><a class="promo-btn" aria-label="去官网看看：豆包（新窗口打开）" href="https://www.doubao.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div><div class="promo-item"><div><b>Kimi</b><p>通用 AI 助手，适合整理资料与能力清单</p></div><a class="promo-btn" aria-label="去官网看看：Kimi（新窗口打开）" href="https://www.kimi.com/" target="_blank" rel="nofollow noopener">去官网看看</a></div></div>
         <details class="ai-example"><summary>查看可直接使用的 AI 学习计划提示词</summary><p>我的现状：【当前职业与已有技能】。目标岗位：【岗位】。我每周可投入【X】小时，希望在【N】周内达到可投递水平。请列出目标岗位需要的能力清单，按重要性排序，再拆成每周的学习任务和一个可展示的小项目；推荐的课程或书籍请注明出处，我会自行核实是否存在。</p></details>
       </div>
     </div>
@@ -275,7 +289,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
       <div><b>第 3 步 · 对照岗位</b>用岗位匹配分析对照职位描述补关键词，再回生成器改几行重新导出。</div>
       <div><b>第 4 步 · 练面试</b>投递后用 AI 面试练习排练自我介绍与项目追问，正式面试靠真实经历作答。</div>
     </div>
-    <p class="ai-note"><b>使用 AI 工具的安全提醒：</b>不要把身份证号、银行卡、公司未公开资料等敏感信息输入第三方 AI 工具；简历里也要避免写入与求职无关的隐私。本站只做工具类型的介绍与挑选方法说明，不销售上述工具，也不承诺任何工具的使用效果；各工具的功能与收费以其官方说明为准，使用前请自行核对。</p>
+    <p class="ai-note"><b>使用 AI 工具的安全提醒：</b>不要把身份证号、银行卡、公司未公开资料等敏感信息输入第三方 AI 工具；简历里也要避免写入与求职无关的隐私。本站做工具介绍、挑选方法说明与官方站点推荐，不销售上述工具，也不承诺任何工具的使用效果；各工具的功能与收费以其官方说明为准，使用前请自行核对。</p>
   </div>
 </section>
 
@@ -310,7 +324,7 @@ footer .copy{border-top:1px solid #1e293b;padding-top:20px;color:#94a3b8;text-al
     <details><summary>导出的 PDF 排版不对怎么办？</summary><p>在打印对话框中确认：纸张 A4、边距「无」或「最小」、勾选「背景图形」以保留配色。不同浏览器打印效果略有差异，推荐使用 Chrome 或 Edge。</p></details>
     <details><summary>应届生没有工作经历怎么写？</summary><p>把「工作经历」换成实习、项目或社团经历，同样用动作加结果的写法；教育背景可补充主修课程、成绩排名和奖学金。结构不变，内容替换即可。</p></details>
     <details><summary>AI 改的简历可以直接投吗？</summary><p>不建议原样投递。AI 擅长改表述，但可能夸大成果或写出你没做过的事。正确用法是：你提供真实经历，AI 帮你组织语言，然后逐条核对数字、职责和时间，确认无误再导出投递。面试时被追问的细节，最终要靠你自己的真实经历回答。</p></details>
-    <details><summary>本站推荐的 AI 工具收费吗？</summary><p>本站只介绍 AI 求职工具的类型、用途与挑选方法，不销售工具、不放付费推广链接。市面工具通常有免费额度与付费档位，具体功能与价格请以各工具官方页面为准，使用前自行核对。</p></details>
+    <details><summary>本站推荐的 AI 工具收费吗？</summary><p>本站介绍 AI 求职工具的类型、用途与挑选方法，推荐区链接均为各工具官方主页，不销售工具、不放付费推广链接。市面工具通常有免费额度与付费档位，具体功能与价格请以各工具官方页面为准，使用前自行核对。</p></details>
   </div>
 </section>
 
